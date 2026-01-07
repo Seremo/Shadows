@@ -340,7 +340,7 @@ D3D11_DEPTH_STENCIL_DESC DepthStencilStates::DepthDisabledDesc()
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = false;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = false;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
@@ -358,7 +358,7 @@ D3D11_DEPTH_STENCIL_DESC DepthStencilStates::DepthEnabledDesc()
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = true;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = false;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
@@ -394,7 +394,7 @@ D3D11_DEPTH_STENCIL_DESC DepthStencilStates::DepthWriteEnabledDesc()
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = true;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = false;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
@@ -430,7 +430,7 @@ D3D11_DEPTH_STENCIL_DESC DepthStencilStates::DepthStencilWriteEnabledDesc()
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = true;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = true;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
@@ -448,7 +448,7 @@ D3D11_DEPTH_STENCIL_DESC DepthStencilStates::StencilEnabledDesc()
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = true;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = true;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = 0;
@@ -572,7 +572,7 @@ D3D11_SAMPLER_DESC SamplerStates::ShadowMapDesc()
     sampDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
     sampDesc.MipLODBias = 0.0f;
     sampDesc.MaxAnisotropy = 1;
-    sampDesc.ComparisonFunc = D3D11_COMPARISON_LESS_EQUAL;
+    sampDesc.ComparisonFunc = D3D11_COMPARISON_GREATER_EQUAL;
     sampDesc.BorderColor[0] = sampDesc.BorderColor[1] = sampDesc.BorderColor[2] = sampDesc.BorderColor[3] = 0;
     sampDesc.MinLOD = 0;
     sampDesc.MaxLOD = D3D11_FLOAT32_MAX;
@@ -590,7 +590,7 @@ D3D11_SAMPLER_DESC SamplerStates::ShadowMapPCFDesc()
     sampDesc.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
     sampDesc.MipLODBias = 0.0f;
     sampDesc.MaxAnisotropy = 1;
-    sampDesc.ComparisonFunc = D3D11_COMPARISON_LESS_EQUAL;
+    sampDesc.ComparisonFunc = D3D11_COMPARISON_GREATER_EQUAL;
     sampDesc.BorderColor[0] = sampDesc.BorderColor[1] = sampDesc.BorderColor[2] = sampDesc.BorderColor[3] = 0;
     sampDesc.MinLOD = 0;
     sampDesc.MaxLOD = D3D11_FLOAT32_MAX;

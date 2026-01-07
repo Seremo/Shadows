@@ -150,7 +150,7 @@ OrthographicCamera::~OrthographicCamera()
 
 void OrthographicCamera::CreateProjection()
 {
-    projection = XMMatrixOrthographicOffCenterLH(xMin, xMax, yMin, yMax, nearZ, farZ);
+    projection = XMMatrixOrthographicOffCenterLH(xMin, xMax, yMin, yMax, farZ, nearZ);
     viewProjection = view * projection;
 }
 
@@ -211,7 +211,7 @@ void PerspectiveCamera::SetFieldOfView(float fieldOfView)
 
 void PerspectiveCamera::CreateProjection()
 {
-    projection = XMMatrixPerspectiveFovLH(fov, aspect, nearZ, farZ);
+    projection = XMMatrixPerspectiveFovLH(fov, aspect, farZ, nearZ);
     viewProjection = view * projection;
 }
 

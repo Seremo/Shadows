@@ -147,18 +147,19 @@ static void ComputeFrustum(const Camera& camera, Frustum& frustum)
     XMMATRIX invViewProj = CalculateInverseViewProj(camera).ToSIMD();
 
     // Corners in homogeneous clip space
-    XMVECTOR corners[8] =
-    {                                               //                         7--------6
-        XMVectorSet( 1.0f, -1.0f, 0.0f, 1.0f),      //                        /|       /|
-        XMVectorSet(-1.0f, -1.0f, 0.0f, 1.0f),      //     Y ^               / |      / |
-        XMVectorSet( 1.0f,  1.0f, 0.0f, 1.0f),      //     | _              3--------2  |
-        XMVectorSet(-1.0f,  1.0f, 0.0f, 1.0f),      //     | /' Z           |  |     |  |
-        XMVectorSet( 1.0f, -1.0f, 1.0f, 1.0f),      //     |/               |  5-----|--4
-        XMVectorSet(-1.0f, -1.0f, 1.0f, 1.0f),      //     + ---> X         | /      | /
-        XMVectorSet( 1.0f,  1.0f, 1.0f, 1.0f),      //                      |/       |/
-        XMVectorSet(-1.0f,  1.0f, 1.0f, 1.0f),      //                      1--------0
-    };
+    XMVECTOR corners[8] = {
+        // Near plane corners (clip Z = 1.0 in reversed-Z)
+        XMVectorSet(1.0f, -1.0f, 1.0f, 1.0f),  // 0
+        XMVectorSet(-1.0f, -1.0f, 1.0f, 1.0f),  // 1
+        XMVectorSet(1.0f,  1.0f, 1.0f, 1.0f),  // 2
+        XMVectorSet(-1.0f,  1.0f, 1.0f, 1.0f),  // 3
 
+        // Far plane corners (clip Z = 0.0 in reversed-Z)
+        XMVectorSet(1.0f, -1.0f, 0.0f, 1.0f),  // 4
+        XMVectorSet(-1.0f, -1.0f, 0.0f, 1.0f),  // 5
+        XMVectorSet(1.0f,  1.0f, 0.0f, 1.0f),  // 6
+        XMVectorSet(-1.0f,  1.0f, 0.0f, 1.0f),  // 7
+    };
     // Convert to world space
     for(uint32 i = 0; i < 8; ++i)
         corners[i] = XMVector3TransformCoord(corners[i], invViewProj);
@@ -1442,7 +1443,7 @@ void MeshRenderer::RenderShadowMap(ID3D11DeviceContext* context, const Camera& c
             dsv = shadowMap.ArraySlices[cascadeIdx];
         ID3D11RenderTargetView* nullRenderTargets[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT] = { nullptr };
         context->OMSetRenderTargets(D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT, nullRenderTargets, dsv);
-        context->ClearDepthStencilView(dsv, D3D11_CLEAR_DEPTH|D3D11_CLEAR_STENCIL, 1.0f, 0);
+        context->ClearDepthStencilView(dsv, D3D11_CLEAR_DEPTH|D3D11_CLEAR_STENCIL, 0.0f, 0);
 
         // Get the 8 points of the view frustum in world space
         Float3 frustumCornersWS[8] =
@@ -1647,7 +1648,7 @@ void MeshRenderer::RenderShadowMapGPU(ID3D11DeviceContext* context, const Camera
             dsv = shadowMap.ArraySlices[cascadeIdx];
         ID3D11RenderTargetView* nullRenderTargets[8] = { nullptr };
         context->OMSetRenderTargets(8, nullRenderTargets, dsv);
-        context->ClearDepthStencilView(dsv, D3D11_CLEAR_DEPTH|D3D11_CLEAR_STENCIL, 1.0f, 0);
+        context->ClearDepthStencilView(dsv, D3D11_CLEAR_DEPTH|D3D11_CLEAR_STENCIL, 0.0f, 0);
 
         RenderDepthGPU(context, world, characterWorld, true, cascadeMatrixBuffer.Buffer, sizeof(Float4x4) * cascadeIdx,
                        cascadePlanesBuffer.Buffer, sizeof(Float4) * 6 * cascadeIdx);

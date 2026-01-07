@@ -103,7 +103,7 @@ void Skybox::Initialize(ID3D11Device* device)
     D3D11_DEPTH_STENCIL_DESC dsDesc;
     dsDesc.DepthEnable = true;
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
-    dsDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_GREATER_EQUAL;
     dsDesc.StencilEnable = false;
     dsDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
     dsDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
@@ -190,8 +190,8 @@ void Skybox::RenderCommon(  ID3D11DeviceContext* context,
     for(UINT i = 0; i < numViewports; ++i)
     {
         newViewports[i] = oldViewports[0];
-        newViewports[i].MinDepth = 1.0f;
-        newViewports[i].MaxDepth = 1.0f;
+        newViewports[i].MinDepth = 0.0f;
+        newViewports[i].MaxDepth = 0.0f;
     }
     context->RSSetViewports(numViewports, newViewports);
 
